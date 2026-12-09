@@ -40,12 +40,6 @@ build_openal_soft() {
     mkdir -p "${build_directory}"
     cd "${build_directory}"
 
-    # cmake's include-path order with --sysroot bypasses libsolcompat's
-    # /usr/include/cmath override, so `std::lround`, `std::log2` etc. are
-    # missing from <cmath>.  Force-include a tiny shim that re-injects the
-    # underlying ::lround/::log2 etc. into namespace std.
-    local oal_shim="${PACKAGES_DIR}/openal-soft/c99_math_in_std_shim.hpp"
-
     log "  Configuring openal-soft with cmake..."
     cmake \
         -DCMAKE_SYSTEM_NAME=SunOS \
@@ -57,7 +51,7 @@ build_openal_soft() {
         -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY \
         -DCMAKE_INSTALL_PREFIX="${PREFIX}" \
         -DCMAKE_C_FLAGS="${COMMON_CFLAGS} ${COMMON_CPPFLAGS} -fPIC" \
-        -DCMAKE_CXX_FLAGS="${COMMON_CFLAGS} ${COMMON_CPPFLAGS} -fPIC -include ${oal_shim}" \
+        -DCMAKE_CXX_FLAGS="${COMMON_CFLAGS} ${COMMON_CPPFLAGS} -fPIC" \
         -DCMAKE_EXE_LINKER_FLAGS="${COMMON_LDFLAGS} ${COMMON_LIBS}" \
         -DCMAKE_SHARED_LINKER_FLAGS="${COMMON_LDFLAGS} ${COMMON_LIBS} -Wl,-z,text" \
         -DCMAKE_C_STANDARD_LIBRARIES="${COMMON_LIBS}" \
