@@ -10,6 +10,8 @@ build_openal_soft() {
     local build_directory="${WORK}/openal-soft-build"
     rm -rf "$staging_destination" "${source_directory}" "${build_directory}"
 
+    ensure_deps openal-soft || return 1
+
     download "${URL}" "${SOURCES}/openal-soft-${VERSION}.tar.gz"
     verify_sha256 "${SOURCES}/openal-soft-${VERSION}.tar.gz" "${SHA256}"
     cd "$WORK" && tar xf "${SOURCES}/openal-soft-${VERSION}.tar.gz"
